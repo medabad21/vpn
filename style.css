@@ -1,0 +1,596 @@
+/*
+Theme Name: VPNShield
+Theme URI: https://example.com/vpnshield
+Author: VPNShield
+Author URI: https://example.com
+Description: A modern, responsive WordPress theme for VPN affiliate comparison websites.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.5
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: vpnshield
+Tags: affiliate, comparison, responsive, custom-colors, one-column
+*/
+
+:root {
+  --background: #0a0e1a;
+  --background-soft: #11182b;
+  --background-card: #151e34;
+  --background-card-strong: #1b2742;
+  --primary: #46d4ff;
+  --primary-dark: #1887ff;
+  --accent: #6df0c2;
+  --gold: #ffd166;
+  --text: #f7fbff;
+  --muted: #b7c4d9;
+  --subtle: #7f8da8;
+  --border: rgba(255, 255, 255, 0.1);
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
+  --radius: 24px;
+  --container: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(70, 212, 255, 0.18), transparent 34rem),
+    radial-gradient(circle at top right, rgba(109, 240, 194, 0.13), transparent 30rem),
+    var(--background);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+body.admin-bar {
+  margin-top: 0 !important;
+}
+
+body.vpnshield-theme #wpadminbar {
+  display: none !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vpnshield-container {
+  width: min(100% - 32px, var(--container));
+  margin: 0 auto;
+}
+
+.vpnshield-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10, 14, 26, 0.86);
+  backdrop-filter: blur(18px);
+}
+
+.vpnshield-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+}
+
+.vpnshield-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.vpnshield-brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(70, 212, 255, 0.45);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(70, 212, 255, 0.24), rgba(109, 240, 194, 0.16));
+  box-shadow: 0 12px 32px rgba(70, 212, 255, 0.12);
+}
+
+.vpnshield-menu {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.vpnshield-menu a:hover,
+.vpnshield-menu a:focus {
+  color: var(--text);
+}
+
+.vpnshield-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #031021;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 16px 38px rgba(24, 135, 255, 0.28);
+  transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+}
+
+.vpnshield-button:hover,
+.vpnshield-button:focus {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 20px 45px rgba(24, 135, 255, 0.38);
+}
+
+.vpnshield-button--ghost {
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  box-shadow: none;
+}
+
+.vpnshield-hero {
+  padding: 96px 0 62px;
+  overflow: hidden;
+}
+
+.vpnshield-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 48px;
+  align-items: center;
+}
+
+.vpnshield-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 20px;
+  padding: 8px 14px;
+  border: 1px solid rgba(109, 240, 194, 0.35);
+  border-radius: 999px;
+  background: rgba(109, 240, 194, 0.08);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.vpnshield-hero h1 {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 6.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.08em;
+}
+
+.vpnshield-hero p {
+  max-width: 660px;
+  margin: 26px 0 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+}
+
+.vpnshield-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.vpnshield-proof {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 42px;
+}
+
+.vpnshield-proof-card,
+.vpnshield-hero-panel,
+.vpnshield-card,
+.vpnshield-table-wrap,
+.vpnshield-faq-item {
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.035));
+  box-shadow: var(--shadow);
+}
+
+.vpnshield-proof-card {
+  padding: 18px;
+  border-radius: 18px;
+}
+
+.vpnshield-proof-card strong {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+
+.vpnshield-proof-card span {
+  color: var(--subtle);
+  font-size: 0.9rem;
+}
+
+.vpnshield-hero-panel {
+  position: relative;
+  padding: 28px;
+  border-radius: var(--radius);
+  background-color: var(--background-soft);
+}
+
+.vpnshield-hero-panel::before {
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(70, 212, 255, 0.5), rgba(109, 240, 194, 0.08), rgba(24, 135, 255, 0.4));
+  content: "";
+}
+
+.vpnshield-score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.vpnshield-score-badge {
+  display: grid;
+  width: 90px;
+  height: 90px;
+  place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent), var(--primary), var(--accent));
+  color: #031021;
+  font-size: 1.65rem;
+  font-weight: 950;
+}
+
+.vpnshield-panel-list {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vpnshield-panel-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.055);
+  color: var(--muted);
+}
+
+.vpnshield-section {
+  padding: 70px 0;
+}
+
+.vpnshield-section-heading {
+  max-width: 780px;
+  margin-bottom: 34px;
+}
+
+.vpnshield-section-heading h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.vpnshield-section-heading p {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.vpnshield-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.vpnshield-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 24px;
+  border-radius: var(--radius);
+  background-color: var(--background-card);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.vpnshield-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(70, 212, 255, 0.34);
+}
+
+.vpnshield-rank {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(70, 212, 255, 0.12);
+  color: var(--primary);
+  font-weight: 950;
+}
+
+.vpnshield-logo {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(70, 212, 255, 0.2), rgba(109, 240, 194, 0.14));
+  color: var(--text);
+  font-weight: 950;
+}
+
+.vpnshield-card h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+
+.vpnshield-stars {
+  margin: 8px 0 14px;
+  color: var(--gold);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+}
+
+.vpnshield-price {
+  margin-bottom: 18px;
+  color: var(--muted);
+}
+
+.vpnshield-price strong {
+  color: var(--text);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.vpnshield-features {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 24px;
+  padding: 0;
+  color: var(--muted);
+  list-style: none;
+}
+
+.vpnshield-features li {
+  display: flex;
+  gap: 9px;
+}
+
+.vpnshield-features li::before {
+  color: var(--accent);
+  content: "✓";
+  font-weight: 950;
+}
+
+.vpnshield-card .vpnshield-button {
+  width: 100%;
+  margin-top: auto;
+}
+
+.vpnshield-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  background-color: var(--background-card);
+}
+
+.vpnshield-table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+}
+
+.vpnshield-table th,
+.vpnshield-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.vpnshield-table th {
+  background: rgba(70, 212, 255, 0.08);
+  color: var(--text);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.vpnshield-table td {
+  color: var(--muted);
+}
+
+.vpnshield-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.vpnshield-table strong {
+  color: var(--text);
+}
+
+.vpnshield-mini-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(109, 240, 194, 0.14);
+  color: var(--accent);
+  font-size: 0.86rem;
+  font-weight: 900;
+}
+
+.vpnshield-faq {
+  display: grid;
+  gap: 14px;
+}
+
+.vpnshield-faq-item {
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--background-card);
+}
+
+.vpnshield-faq-question {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 24px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vpnshield-faq-icon {
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(70, 212, 255, 0.12);
+  color: var(--primary);
+  transition: transform 180ms ease;
+}
+
+.vpnshield-faq-item.is-open .vpnshield-faq-icon {
+  transform: rotate(45deg);
+}
+
+.vpnshield-faq-answer {
+  display: none;
+  padding: 0 24px 24px;
+  color: var(--muted);
+}
+
+.vpnshield-faq-item.is-open .vpnshield-faq-answer {
+  display: block;
+}
+
+.vpnshield-footer {
+  margin-top: 54px;
+  border-top: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.vpnshield-footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 30px 0;
+  color: var(--subtle);
+  font-size: 0.95rem;
+}
+
+.vpnshield-disclaimer {
+  max-width: 620px;
+}
+
+@media (max-width: 1100px) {
+  .vpnshield-hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .vpnshield-hero-panel {
+    max-width: 620px;
+  }
+
+  .vpnshield-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .vpnshield-nav {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .vpnshield-menu {
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .vpnshield-hero {
+    padding: 62px 0 36px;
+  }
+
+  .vpnshield-proof,
+  .vpnshield-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .vpnshield-hero-actions,
+  .vpnshield-footer-inner {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .vpnshield-button {
+    width: 100%;
+  }
+
+  .vpnshield-section {
+    padding: 46px 0;
+  }
+}
